@@ -1,0 +1,24 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 25
+actor "Client" as A
+boundary "EcranPanier\n<size:10>validerPanier(), confirmerCommande()</size>" as B
+control "CtrlCommande" as K
+entity "Client" as E0
+entity "Panier" as E1
+entity "LignePanier" as E2
+entity "Plat" as E3
+entity "Restaurant" as E4
+entity "Commande" as E5
+entity "LigneCommande" as E6
+A -- B
+B -- K
+K -- E0
+K -- E1
+K -- E2
+K -- E3
+K -- E4
+K -- E5
+K -- E6
+@enduml

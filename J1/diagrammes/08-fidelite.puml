@@ -1,0 +1,24 @@
+@startuml 07-fidelite
+!include style.iuml
+left to right direction
+title Paquetage 7 - Fidélité et abonnement
+
+actor Client
+rectangle "SystemePaiement" <<acteur>> as SP
+
+rectangle "FoodRush - Fidélité et abonnement" {
+  usecase "Convertir ses points de fidélité" as Convertir
+  usecase "Souscrire un abonnement" as Abonnement
+  usecase "Payer par carte" as Carte
+  usecase "S'authentifier" as Auth
+}
+
+Client -- Convertir
+Client -- Abonnement
+
+Convertir ..> Auth : <<include>>
+Abonnement ..> Auth : <<include>>
+Abonnement ..> Carte : <<include>>
+
+Carte -- SP : <<secondary>>
+@enduml

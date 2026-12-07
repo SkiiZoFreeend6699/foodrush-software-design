@@ -1,0 +1,40 @@
+@startuml
+!include style.iuml
+hide footbox
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow false
+actor Livreur
+participant ":FoodRush" as S
+participant "«acteur»\nServiceCartographie" as C
+S -> C : calculerDistance(positionLivreur, adresseRestaurant)
+C --> S : distance
+S ->> Livreur : proposerCourse(restaurant, adresseLivraison, distance, gain)
+break refus ou aucune réponse en 45 s
+  Livreur -> S : refuserCourse()
+  opt troisième refus consécutif
+    S ->> Livreur : notifierMiseHorsLigne(15 min)
+  end
+end
+Livreur -> S : accepterCourse()
+S -> C : calculerItinéraire(positionLivreur, adresseRestaurant)
+C --> S : itinéraire
+S --> Livreur : itinéraire vers le restaurant
+loop toutes les 5 s
+  Livreur ->> S : envoyerPosition(latitude, longitude)
+end
+Livreur -> S : confirmerRécupération()
+S --> Livreur : adresse de livraison
+opt commande à payer en espèces
+  Livreur -> S : confirmerEncaissement(montant)
+end
+break le client refuse la commande
+  Livreur -> S : signalerRefusClient()
+  S --> Livreur : refus enregistré
+end
+loop code incorrect
+  Livreur -> S : saisirCode(code)
+  S --> Livreur : code incorrect
+end
+Livreur -> S : saisirCode(code)
+S --> Livreur : livraison validée, gain de la course
+@enduml

@@ -1,0 +1,82 @@
+@startuml
+!include style.iuml
+skinparam packageStyle folder
+package ihm {
+  class EcranPanier
+  class EcranCommandesRestaurant
+  class EcranCourse
+  class EcranReclamation
+  class EcranSupport
+}
+package controle {
+  class CtrlCommande
+  class CtrlTraitementCommande
+  class CtrlLivraison
+  class CtrlReclamation
+  class CtrlSupport
+}
+package services {
+  class ServiceNotification
+  class PasserelleCartographie
+}
+package apresVente {
+  class Evaluation
+  class Reclamation
+}
+package commandes {
+  class Commande
+  class LigneCommande
+  class PropositionCourse
+}
+package paiement {
+  interface MoyenDePaiement
+  class PaiementCarte
+  class PaiementPortefeuille
+  class PaiementEspeces
+}
+package finance {
+  class Versement
+}
+package comptes {
+  abstract class Utilisateur
+  class Client
+  class Livreur
+  class Restaurateur
+  class AgentSupport
+  class ResponsableOperations
+  class Panier
+  class LignePanier
+  class Abonnement
+  class BonAchat
+}
+package catalogue {
+  class Restaurant
+  class Horaire
+  class Plat
+  class Option
+  class Promotion
+  class ZoneLivraison
+}
+package commun {
+  class Adresse
+}
+hide members
+hide circle
+ihm ..> controle : <<import>>
+controle ..> services : <<import>>
+controle ..> apresVente : <<import>>
+controle ..> commandes : <<import>>
+controle ..> paiement : <<import>>
+controle ..> comptes : <<import>>
+controle ..> catalogue : <<import>>
+apresVente ..> commandes : <<import>>
+apresVente ..> comptes : <<import>>
+commandes ..> paiement : <<import>>
+commandes ..> comptes : <<import>>
+paiement ..> comptes : <<import>>
+finance ..> comptes : <<import>>
+finance ..> catalogue : <<import>>
+comptes ..> catalogue : <<import>>
+comptes ..> commun : <<import>>
+catalogue ..> commun : <<import>>
+@enduml

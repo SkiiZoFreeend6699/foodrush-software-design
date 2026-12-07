@@ -1,0 +1,38 @@
+@startuml
+!include style.iuml
+hide footbox
+actor AgentSupport
+boundary ":EcranSupport" as E
+control ":CtrlSupport" as K
+entity "r:Reclamation" as R
+entity "c:Commande" as C
+participant "m:MoyenDePaiement" as M
+participant "«acteur»\nSystemePaiement" as SP
+boundary ":ServiceNotification" as N
+
+AgentSupport -> E : consulterReclamations()
+E -> K : listerReclamations()
+K -> R : liste := listerEnAttente()
+K --> E : réclamations en attente
+E --> AgentSupport : afficherListe()
+AgentSupport -> E : ouvrirReclamation(r)
+E -> K : ouvrirReclamation(r, agent)
+K -> R : affecterAgent(agent)
+K -> R : c := getCommande()
+K -> C : historique := getHistorique()
+K --> E : réclamation, détail et historique
+E --> AgentSupport : afficherReclamation()
+AgentSupport -> E : rembourserTotalement()
+E -> K : decider(r, REMBOURSEMENT_TOTAL, 0)
+K -> C : montant := getMontantTotal()
+K -> C : m := getMoyenPaiement()
+K -> M : ok := rembourser(montant)
+M -> SP : rembourser(montant)
+SP --> M : remboursement confirmé
+K -> R : cloturer(REMBOURSEMENT_TOTAL, montant)
+K -> C : marquerRemboursee()
+K -> C : cl := getClient()
+K ->> N : notifier(cl, remboursement)
+K --> E : réclamation clôturée
+E --> AgentSupport : afficherCloture()
+@enduml

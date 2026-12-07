@@ -1,0 +1,34 @@
+@startuml
+!include style.iuml
+hide footbox
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow false
+actor AgentSupport
+participant ":FoodRush" as S
+participant "«acteur»\nSystemePaiement" as P
+AgentSupport -> S : consulterRéclamations()
+S --> AgentSupport : réclamations en attente
+AgentSupport -> S : ouvrirRéclamation(réclamation)
+S --> AgentSupport : réclamation, détail et historique de la commande
+alt remboursement total
+  AgentSupport -> S : rembourserTotalement()
+else remboursement partiel
+  AgentSupport -> S : rembourserPartiellement(montant)
+else bon d'achat
+  AgentSupport -> S : offrirBonAchat(valeur)
+else rejet
+  AgentSupport -> S : rejeterRéclamation(motif)
+end
+opt remboursement décidé
+  alt commande payée par carte ou portefeuille
+    S -> P : rembourser(montant)
+    P --> S : résultat
+    break remboursement échoué
+      S --> AgentSupport : échec, réclamation toujours ouverte
+    end
+  else commande payée en espèces
+    S --> AgentSupport : bon d'achat créé à la place
+  end
+end
+S --> AgentSupport : réclamation clôturée
+@enduml

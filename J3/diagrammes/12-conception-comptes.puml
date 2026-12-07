@@ -1,0 +1,88 @@
+@startuml
+!include style.iuml
+hide empty members
+abstract class "Utilisateur {abstract}" as Utilisateur {
+  # nom : String
+  # email : String
+  # telephone : String
+  # motDePasse : String
+  + seConnecter(email : String, motDePasse : String) : boolean
+}
+class Client {
+  - estEtudiant : boolean
+  - pointsFidelite : int
+  - nbRefusLivraison : int
+  + getPanier() : Panier
+  + estEtudiantJustifie() : boolean
+  + estAbonne() : boolean
+  + crediterPoints(montant : double) : void
+  + aRefuseLivraison() : boolean
+  + enregistrerRefusLivraison() : void
+  + ajouterBon(b : BonAchat) : void
+}
+class Livreur {
+  - vehicule : String
+  - etat : EtatLivreur
+  - nbRefusConsecutifs : int
+  - finSuspension : Date
+  - latitude : double
+  - longitude : double
+  + {static} listerDisponibles() : Livreur [*]
+  + calculerPertinence(distance : double) : double
+  + changerEtat(e : EtatLivreur) : void
+  + mettreAJourPosition(lat : double, lon : double) : void
+  + enregistrerRefus() : int
+  + reinitialiserRefus() : void
+  + getNoteMoyenne() : double
+}
+class Restaurateur {
+  + getRestaurant() : Restaurant
+}
+class AgentSupport
+class ResponsableOperations
+class Panier {
+  - dateCreation : Date
+  + verifierDisponibilite() : boolean
+  + calculerTotal(distance : double, cl : Client) : double
+  - calculerMontantPlats() : double
+  - calculerFraisLivraison(distance : double, cl : Client) : double
+  + getLignes() : LignePanier [*]
+  + vider() : void
+}
+class LignePanier {
+  - quantite : int
+  + calculerSousTotal() : double
+}
+class Abonnement {
+  - dateDebut : Date
+  - dateFin : Date
+  - prixMensuel : double
+  + estEnCours() : boolean
+}
+class BonAchat {
+  - code : String
+  - valeur : double
+  - dateExpiration : Date
+  - origine : OrigineBon
+  + «create» BonAchat(valeur : double, origine : OrigineBon)
+}
+class Adresse
+class Restaurant
+class Plat
+class ZoneLivraison
+
+Utilisateur <|-- Client
+Utilisateur <|-- Restaurateur
+Utilisateur <|-- Livreur
+Utilisateur <|-- AgentSupport
+Utilisateur <|-- ResponsableOperations
+Client "1" --> "0..1" Panier : compose >
+Client "1" --> "*" Adresse : enregistre >
+Client "1" --> "*" Abonnement : souscrit >
+Client "1" --> "*" BonAchat : possède >
+Panier "1" *--> "1..*" LignePanier : contient >
+Panier "*" --> "1" Restaurant : auprès de >
+LignePanier "*" --> "1" Plat : concerne >
+Restaurateur "1..*" --> "1" Restaurant : gère >
+ResponsableOperations "1" --> "*" ZoneLivraison : définit >
+@enduml

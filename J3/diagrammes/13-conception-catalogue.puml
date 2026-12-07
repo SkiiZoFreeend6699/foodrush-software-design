@@ -1,0 +1,57 @@
+@startuml
+!include style.iuml
+hide empty members
+class Restaurant {
+  - nom : String
+  - typeCuisine : String
+  - tauxCommission : double
+  + estOuvert() : boolean
+  + getAdresse() : Adresse
+  + getNoteMoyenne() : double
+}
+class Horaire {
+  - jour : JourSemaine
+  - heureOuverture : Time
+  - heureFermeture : Time
+  + couvre(dateHeure : Date) : boolean
+}
+class Plat {
+  - nom : String
+  - description : String
+  - prix : double
+  - enRupture : boolean
+  + estDisponible() : boolean
+  + getPrix() : double
+  + mettreEnRupture(r : boolean) : void
+}
+class Option {
+  - nom : String
+  - prixSupplement : double
+  - type : TypeOption
+}
+class Promotion {
+  - code : String
+  - pourcentage : double
+  - dateDebut : Date
+  - dateFin : Date
+  + estValide(date : Date) : boolean
+}
+class ZoneLivraison {
+  - nom : String
+  - rayonKm : double
+  + couvre(a : Adresse) : boolean
+}
+class Adresse {
+  - rue : String
+  - ville : String
+  - codePostal : String
+  - latitude : double
+  - longitude : double
+}
+Restaurant "1" *--> "*" Horaire : ouvre selon >
+Restaurant "1" *--> "*" Plat : propose >
+Plat "1" *--> "*" Option : propose >
+Restaurant "1" --> "*" Promotion : crée >
+Restaurant "0..1" --> "1" Adresse : est situé à >
+ZoneLivraison "1" --> "*" Restaurant : couvre >
+@enduml

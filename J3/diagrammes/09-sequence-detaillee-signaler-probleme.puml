@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+hide footbox
+actor Client
+boundary ":EcranReclamation" as E
+control ":CtrlReclamation" as K
+entity "c:Commande" as C
+entity "lc:LigneCommande" as LC
+entity "r:Reclamation" as R
+boundary ":ServiceNotification" as N
+
+Client -> E : selectionnerCommande(numero)
+E -> K : ouvrirSignalement(numero)
+K -> C : c := trouver(numero)
+K --> E : types de problème
+E --> Client : afficherTypesProbleme()
+Client -> E : saisirProbleme(type, articles, description)
+Client -> E : validerSignalement()
+E -> K : enregistrerReclamation(c, type, articles, description)
+K -> R ** : «create» Reclamation(c, type, description)
+loop pour chaque article indiqué
+  K -> C : lc := getLigne(article)
+  K -> R : ajouterArticle(lc)
+end
+K -> C : passerEnReclamation()
+K ->> N : notifierSupport(r)
+K --> E : réclamation enregistrée
+E --> Client : afficherConfirmation()
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+!include style.iuml
+class Commande {
+  - numero : String {readOnly}
+  - dateHeure : Date
+  - <b>dateLivraisonSouhaitee : Date [0..1]</b>
+  - statut : StatutCommande
+  …
+  + <b>programmer(dateHeure : Date) : void</b>
+  + <b>{static} listerATransmettre(maintenant : Date) : Commande [*]</b>
+  + <b>transmettre() : void</b>
+  …
+}
+enum StatutCommande <<enumeration>> {
+  <b>PROGRAMMEE</b>
+  A_PAYER_A_LA_LIVRAISON
+  PAYEE
+  ACCEPTEE
+  …
+}
+class "EcranPanier" as EP <<boundary>> {
+  + <b>programmerLivraison(dateHeure : Date) : void</b>
+}
+class "CtrlCommande" as K1 <<control>> {
+  + <b>programmerLivraison(dateHeure : Date) : boolean</b>
+}
+class "Minuterie" as MI <<boundary>> #FFE8A0 {
+  + declencher() : void
+}
+class "CtrlPlanification" as KP <<control>> #FFE8A0 {
+  + transmettreCommandesProgrammees() : void
+}
+class Restaurant {
+  + <b>estOuvertA(dateHeure : Date) : boolean</b>
+}
+EP --> K1
+MI --> KP
+KP ..> Commande : <<use>>
+KP ..> "ServiceNotification" : <<use>>
+K1 ..> Commande : <<use>>
+K1 ..> Restaurant : <<use>>
+@enduml

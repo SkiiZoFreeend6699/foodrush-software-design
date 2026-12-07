@@ -1,0 +1,90 @@
+@startuml
+!include style.iuml
+hide empty members
+class Commande {
+  - numero : String {readOnly}
+  - dateHeure : Date
+  - statut : StatutCommande
+  - montantPlats : double
+  - reduction : double
+  - fraisLivraison : double
+  - tempsPreparation : int
+  - codeConfirmation : String {readOnly}
+  + «create» Commande(p : Panier, a : Adresse, m : MoyenDePaiement)
+  + {static} trouver(numero : String) : Commande
+  + enregistrerPaiement() : void
+  - genererCode() : String
+  - changerStatut(s : StatutCommande) : void
+  + getDetail() : String
+  + accepter(tempsPreparation : int) : void
+  + marquerPrete() : void
+  + affecterLivreur(l : Livreur) : void
+  + marquerEnLivraison() : void
+  + verifierCode(code : String) : boolean
+  + marquerLivree() : void
+  + passerEnReclamation() : void
+  + marquerRemboursee() : void
+  + getMontantTotal() : double
+  + getClient() : Client
+  + getRestaurant() : Restaurant
+  + getLivreur() : Livreur
+  + getMoyenPaiement() : MoyenDePaiement
+  + getLigne(article : String) : LigneCommande
+  + getHistorique() : String
+}
+class LigneCommande {
+  - quantite : int
+  - prixUnitaire : double
+  + «create» LigneCommande(lp : LignePanier)
+  + calculerSousTotal() : double
+}
+class PropositionCourse {
+  - dateHeure : Date
+  - reponse : ReponseProposition
+  + «create» PropositionCourse(l : Livreur, c : Commande)
+  + accepter() : void
+  + refuser() : void
+  + expirer() : void
+}
+interface "«interface»\nMoyenDePaiement" as MoyenDePaiement {
+  + payer(montant : double) : boolean
+  + rembourser(montant : double) : boolean
+}
+class PaiementCarte {
+  - jetonCarte : String
+  + payer(montant : double) : boolean
+  + rembourser(montant : double) : boolean
+}
+class PaiementPortefeuille {
+  - idPortefeuille : String
+  + payer(montant : double) : boolean
+  + rembourser(montant : double) : boolean
+}
+class PaiementEspeces {
+  + payer(montant : double) : boolean
+  + rembourser(montant : double) : boolean
+}
+class Client
+class Restaurant
+class Adresse
+class Promotion
+class Plat
+class Option
+class Livreur
+
+Commande "*" --> "1" Client : est passée par >
+Commande "*" --> "1" Restaurant : auprès de >
+Commande "*" --> "1" Adresse : est livrée à >
+Commande "*" --> "0..1" Promotion : bénéficie de >
+Commande "1" *--> "1..*" LigneCommande : contient >
+Commande "*" --> "0..1" Livreur : est livrée par >
+Commande "*" --> "1" MoyenDePaiement : est réglée par >
+LigneCommande "*" --> "1" Plat : concerne >
+LigneCommande "*" --> "*" Option : retient >
+PropositionCourse "*" --> "1" Livreur : est faite à >
+PropositionCourse "*" --> "1" Commande : porte sur >
+MoyenDePaiement <|.. PaiementCarte
+MoyenDePaiement <|.. PaiementPortefeuille
+MoyenDePaiement <|.. PaiementEspeces
+PaiementEspeces "*" --> "1" Client : vérifie >
+@enduml

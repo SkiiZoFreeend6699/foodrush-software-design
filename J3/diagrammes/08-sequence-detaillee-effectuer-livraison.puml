@@ -1,0 +1,53 @@
+@startuml
+!include style.iuml
+hide footbox
+actor Livreur
+boundary ":EcranCourse" as E
+control ":CtrlLivraison" as K
+entity "c:Commande" as C
+entity "l:Livreur" as L
+entity "pc:PropositionCourse" as PC
+boundary ":PasserelleCartographie" as G
+boundary ":ServiceNotification" as N
+
+[-> K : chercherLivreur(c)
+K -> L : candidats := listerDisponibles()
+K -> C : r := getRestaurant()
+loop pour chaque livreur candidat
+  K -> G : d := calculerDistance(position, adresseRestaurant)
+  K -> L : score := calculerPertinence(d)
+end
+K -> PC ** : «create» PropositionCourse(l, c)
+K -> L : changerEtat(COURSE_PROPOSEE)
+K ->> N : proposerCourse(l, pc)
+Livreur -> E : accepterCourse()
+E -> K : accepterCourse(pc)
+K -> PC : accepter()
+K -> C : affecterLivreur(l)
+K -> L : changerEtat(VERS_LE_RESTAURANT)
+K -> L : reinitialiserRefus()
+K -> G : it := calculerItineraire(position, adresseRestaurant)
+K ->> N : notifier(client, livreur en route)
+K --> E : itinéraire vers le restaurant
+E --> Livreur : afficherItineraire()
+loop toutes les 5 s
+  E ->> K : envoyerPosition(latitude, longitude)
+  K -> L : mettreAJourPosition(latitude, longitude)
+  K ->> N : diffuserPosition(c, latitude, longitude)
+end
+Livreur -> E : confirmerRecuperation()
+E -> K : confirmerRecuperation(c)
+K -> C : marquerEnLivraison()
+K -> L : changerEtat(VERS_LE_CLIENT)
+K ->> N : notifier(client, commande en livraison)
+K --> E : adresse de livraison
+E --> Livreur : afficherAdresse()
+Livreur -> E : saisirCode(code)
+E -> K : validerLivraison(c, code)
+K -> C : ok := verifierCode(code)
+K -> C : marquerLivree()
+K -> L : changerEtat(DISPONIBLE)
+K ->> N : notifier(client, commande livrée, évaluation)
+K --> E : gain de la course
+E --> Livreur : afficherGain()
+@enduml

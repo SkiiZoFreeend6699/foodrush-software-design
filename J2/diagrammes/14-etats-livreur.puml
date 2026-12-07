@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+skinparam state {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+  ArrowColor #000000
+}
+hide empty description
+state "Hors ligne" as HL
+state "Disponible" as Dispo
+state "Course proposée" as CP
+state "Vers le restaurant" as VR
+state "Vers le client" as VC
+state "En pause" as Pause
+state "Suspendu" as Susp
+[*] --> HL
+HL --> Dispo : passerEnLigne()
+Dispo --> HL : passerHorsLigne()
+Dispo --> Pause : mettreEnPause()
+Pause --> Dispo : reprendre()
+Pause --> HL : passerHorsLigne()
+Dispo --> CP : proposerCourse(commande)
+CP --> VR : accepterCourse() / nbRefusConsecutifs := 0
+CP --> Dispo : refuserCourse() ou after(45 s)\n[nbRefusConsecutifs < 2]\n/ nbRefusConsecutifs := nbRefusConsecutifs + 1
+CP --> Susp : refuserCourse() ou after(45 s)\n[nbRefusConsecutifs = 2]
+VR --> VC : confirmerRécupération()
+VC --> Dispo : saisirCode(code) [code correct]\nou signalerRefusClient()
+Susp --> HL : after(15 min) / nbRefusConsecutifs := 0
+@enduml

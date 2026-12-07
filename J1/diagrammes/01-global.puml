@@ -1,0 +1,102 @@
+@startuml 00-global
+!include style.iuml
+left to right direction
+skinparam nodesep 6
+skinparam ranksep 150
+skinparam defaultFontSize 17
+title Diagramme de cas d'utilisation global - FoodRush
+
+actor Client
+actor Restaurateur
+actor Livreur
+actor AgentSupport
+actor ResponsableOperations
+rectangle "Horloge" <<acteur>> as Horloge
+
+rectangle "SystemePaiement" <<acteur>> as SP
+rectangle "ServiceCartographie" <<acteur>> as SC
+
+rectangle FoodRush {
+  package "Gestion du compte client" {
+    usecase "S'inscrire" as UC01
+    usecase "Gérer ses adresses" as UC02
+    usecase "Prouver son statut étudiant" as UC03
+  }
+  package "Recherche et panier" {
+    usecase "Rechercher un restaurant" as UC04
+    usecase "Composer son panier" as UC05
+  }
+  package "Commande et paiement" {
+    usecase "Passer une commande" as UC06
+    usecase "Annuler une commande" as UC07
+  }
+  package "Gestion du restaurant" {
+    usecase "Traiter une commande" as UC08
+    usecase "Gérer la carte" as UC09
+    usecase "Mettre un plat en rupture" as UC10
+    usecase "Gérer les horaires" as UC11
+    usecase "Créer une promotion" as UC12
+  }
+  package "Livraison" {
+    usecase "Suivre une commande" as UC13
+    usecase "Changer sa disponibilité" as UC14
+    usecase "Effectuer une livraison" as UC15
+    usecase "Consulter ses courses et gains" as UC16
+  }
+  package "Réclamations et évaluation" {
+    usecase "Évaluer une commande" as UC17
+    usecase "Signaler un problème" as UC18
+    usecase "Traiter une réclamation" as UC19
+  }
+  package "Fidélité et abonnement" {
+    usecase "Convertir ses points de fidélité" as UC20
+    usecase "Souscrire un abonnement" as UC21
+  }
+  package "Pilotage des opérations" {
+    usecase "Définir les zones de livraison" as UC22
+    usecase "Consulter les indicateurs" as UC23
+    usecase "Verser les sommes dues" as UC24
+  }
+}
+
+Client -- UC01
+Client -- UC02
+Client -- UC03
+Client -- UC04
+Client -- UC05
+Client -- UC06
+Client -- UC07
+Client -- UC13
+Client -- UC17
+Client -- UC18
+Client -- UC20
+Client -- UC21
+
+Restaurateur -- UC08
+Restaurateur -- UC09
+Restaurateur -- UC10
+Restaurateur -- UC11
+Restaurateur -- UC12
+
+Livreur -- UC14
+Livreur -- UC15
+Livreur -- UC16
+
+AgentSupport -- UC19
+
+ResponsableOperations -- UC22
+ResponsableOperations -- UC23
+
+Horloge -- UC24
+
+UC06 -- SP : <<secondary>>
+UC19 -- SP : <<secondary>>
+UC24 -- SP : <<secondary>>
+UC21 -- SP : <<secondary>>
+UC04 -- SC : <<secondary>>
+UC13 -- SC : <<secondary>>
+UC15 -- SC : <<secondary>>
+UC08 -- SP : <<secondary>>
+UC07 -- SP : <<secondary>>
+UC06 -- SC : <<secondary>>
+@enduml

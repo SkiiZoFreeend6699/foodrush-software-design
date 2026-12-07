@@ -1,0 +1,62 @@
+@startuml
+!include style.iuml
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+left to right direction
+skinparam nodesep 18
+skinparam ranksep 60
+component "Applications clientes" as APPS <<component>> {
+  component "AppClient" as AC <<component>>
+  component "AppRestaurant" as AR <<component>>
+  component "AppLivreur" as AL <<component>>
+  component "BackOffice" as BO <<component>>
+}
+component "Comptes" as CP <<component>>
+component "Catalogue" as CA <<component>>
+component "Commandes" as CO <<component>>
+component "Livraison" as LI <<component>>
+component "Reclamations" as RE <<component>>
+component "Versements" as VE <<component>>
+component "Notifications" as NO <<component>>
+component "ServiceCartographie\n(externe)" as SC <<component>>
+component "SystemePaiement\n(externe)" as SP <<component>>
+interface IComptes
+interface ICatalogue
+interface ICommandes
+interface ILivraison
+interface IReclamations
+interface IVersements
+interface INotification
+interface ICartographie
+interface IPaiement
+APPS --( IComptes
+APPS --( ICatalogue
+APPS --( ICommandes
+APPS --( ILivraison
+APPS --( IReclamations
+APPS --( IVersements
+IComptes -- CP
+ICatalogue -- CA
+ICommandes -- CO
+ILivraison -- LI
+IReclamations -- RE
+IVersements -- VE
+CO --( INotification
+LI --( INotification
+RE --( INotification
+CO --( ICartographie
+LI --( ICartographie
+CO --( IPaiement
+RE --( IPaiement
+VE --( IPaiement
+INotification -- NO
+ICartographie -- SC
+IPaiement -- SP
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+!include style.iuml
+hide footbox
+actor Client
+boundary ":EcranPanier" as E
+control ":CtrlCommande" as K
+entity "cl:Client" as CL
+entity "p:Panier" as P
+entity "r:Restaurant" as R
+entity "pl:Plat" as PL
+boundary ":PasserelleCartographie" as G
+entity "c:Commande" as C
+entity "lc:LigneCommande" as LC
+participant "m:PaiementCarte" as M
+participant "«acteur»\nSystemePaiement" as SP
+boundary ":ServiceNotification" as N
+
+Client -> E : validerPanier()
+E -> K : validerPanier(cl, adresse)
+K -> CL : p := getPanier()
+K -> P : dispo := verifierDisponibilite()
+P -> R : ouvert := estOuvert()
+loop pour chaque ligne du panier
+  P -> PL : dispo := estDisponible()
+end
+K -> R : a := getAdresse()
+K -> G : d := calculerDistance(a, adresse)
+K -> P : total := calculerTotal(d, cl)
+P -> P : calculerMontantPlats()
+P -> CL : etudiant := estEtudiantJustifie()
+P -> CL : abonne := estAbonne()
+P -> P : calculerFraisLivraison(d, cl)
+K --> E : récapitulatif, total
+E --> Client : afficherRecapitulatif()
+Client -> E : confirmerCommande(CARTE)
+E -> K : confirmerCommande(CARTE)
+K -> M ** : «create» PaiementCarte()
+K -> M : accord := payer(total)
+M -> SP : debiterCarte(total)
+SP --> M : accord
+K -> C ** : «create» Commande(p, adresse, m)
+loop pour chaque ligne du panier
+  C -> LC ** : «create» LigneCommande(ligne)
+end
+K -> C : enregistrerPaiement()
+C -> C : genererCode()
+K -> CL : crediterPoints(total)
+K -> P : vider()
+K ->> N : signalerNouvelleCommande(c)
+K --> E : numéro de commande
+E --> Client : afficherConfirmation(numero)
+@enduml

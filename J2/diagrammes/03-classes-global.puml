@@ -1,0 +1,71 @@
+@startuml
+!include style.iuml
+
+hide <<note>> stereotype
+skinparam class<<note>> {
+  BackgroundColor #FFF3D6
+  RoundCorner 0
+}
+abstract class "Utilisateur {abstract}" as Utilisateur
+class Client
+class Restaurateur
+class AgentSupport
+class ResponsableOperations
+class Livreur
+class Adresse
+class Restaurant
+class Horaire
+class Plat
+class Option
+class Promotion
+class Panier
+class LignePanier
+class Commande
+class LigneCommande
+class PropositionCourse
+class Evaluation
+class Reclamation
+class BonAchat
+class Abonnement
+class ZoneLivraison
+class Versement
+Utilisateur <|-- Client
+Utilisateur <|-- Restaurateur
+Utilisateur <|-- Livreur
+Utilisateur <|-- AgentSupport
+Utilisateur <|-- ResponsableOperations
+Client "0..1" -- "*" Adresse : enregistre >
+Client "1" -- "0..1" Panier : compose >
+Client "1" -- "*" Abonnement : souscrit >
+Client "1" -- "*" BonAchat : possède >
+Restaurateur "1..*" -- "1" Restaurant : gère >
+Restaurant "0..1" -- "1" Adresse : est situé à >
+Restaurant "1" *-- "*" Horaire : ouvre selon >
+Restaurant "1" *-- "*" Plat : propose >
+Plat "1" *-- "*" Option : propose >
+Restaurant "1" -- "*" Promotion : crée >
+ResponsableOperations "1" -- "*" ZoneLivraison : définit >
+ZoneLivraison "1" -- "*" Restaurant : couvre >
+Panier "*" -- "1" Restaurant : auprès de >
+Panier "1" *-- "1..*" LignePanier : contient >
+LignePanier "*" -- "1" Plat : concerne >
+LignePanier "*" -- "*" Option : retient >
+Client "1" -- "*" Commande : passe >
+Commande "*" -- "1" Restaurant : auprès de >
+Commande "*" -- "1" Adresse : est livrée à >
+Commande "*" -- "0..1" Promotion : bénéficie de >
+Commande "1" *-- "1..*" LigneCommande : contient >
+LigneCommande "*" -- "1" Plat : concerne >
+LigneCommande "*" -- "*" Option : retient >
+Livreur "*" -- "*" Commande : est sollicité pour >
+(Livreur, Commande) .. PropositionCourse
+Livreur "0..1" -- "*" Commande : livre >
+Commande "1" -- "0..1" Evaluation : reçoit >
+Commande "1" -- "*" Reclamation : fait l'objet de >
+Reclamation "*" -- "*" LigneCommande : porte sur >
+AgentSupport "0..1" -- "*" Reclamation : traite >
+Reclamation "0..1" -- "0..1" BonAchat : donne lieu à >
+Versement "*" -- "0..1" Restaurant : est versé à >
+Versement "*" -- "0..1" Livreur : est versé à >
+
+@enduml

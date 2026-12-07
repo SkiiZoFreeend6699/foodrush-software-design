@@ -1,0 +1,40 @@
+@startuml 03-commande-paiement
+!include style.iuml
+left to right direction
+title Paquetage 3 - Commande et paiement
+
+actor Client
+
+rectangle "FoodRush - Commande et paiement" {
+  usecase "Appliquer un code promo" as Promo
+  usecase "Passer une commande" as Commander
+  usecase "S'authentifier" as Auth
+  usecase "Annuler une commande" as Annuler
+  usecase "Demander l'accord\ndu support" as Accord
+  usecase "Payer" as Payer
+  usecase "Payer en espèces\nà la livraison" as Especes
+  usecase "Payer par carte" as Carte
+  usecase "Payer par portefeuille" as Portefeuille
+}
+rectangle "ServiceCartographie" <<acteur>> as SC
+rectangle "SystemePaiement" <<acteur>> as SP
+actor AgentSupport
+
+Client -- Commander
+Client -- Annuler
+Promo .> Commander : <<extend>>
+Commander ..> Payer : <<include>>
+Commander ..> Auth : <<include>>
+Annuler ..> Auth : <<include>>
+Accord .> Annuler : <<extend>>
+Payer <|-- Especes
+Payer <|-- Carte
+Payer <|-- Portefeuille
+Commander --- SC : <<secondary>>
+Carte -- SP : <<secondary>>
+Portefeuille -- SP : <<secondary>>
+Annuler -- SP : <<secondary>>
+Accord -- AgentSupport : <<secondary>>
+Especes -[hidden]- SC
+Portefeuille -[hidden]- AgentSupport
+@enduml

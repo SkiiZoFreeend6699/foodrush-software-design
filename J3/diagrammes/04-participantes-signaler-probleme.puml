@@ -1,0 +1,16 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 25
+actor "Client" as A
+boundary "EcranReclamation\n<size:10>selectionnerCommande(), validerSignalement()</size>" as B
+control "CtrlReclamation" as K
+entity "Commande" as E0
+entity "LigneCommande" as E1
+entity "Reclamation" as E2
+A -- B
+B -- K
+K -- E0
+K -- E1
+K -- E2
+@enduml

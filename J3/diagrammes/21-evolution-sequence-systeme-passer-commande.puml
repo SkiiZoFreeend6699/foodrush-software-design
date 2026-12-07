@@ -1,0 +1,51 @@
+@startuml
+!include style.iuml
+hide footbox
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow false
+actor Client
+participant ":FoodRush" as S
+participant "«acteur»\nServiceCartographie" as C
+participant "«acteur»\nSystemePaiement" as P
+Client -> S : validerPanier()
+break restaurant fermé ou plat en rupture
+  S --> Client : motif de l'indisponibilité
+end
+break montant des plats < 10 DT
+  S --> Client : montant manquant
+end
+S -> C : calculerDistance(adresseRestaurant, adresseLivraison)
+C --> S : distance
+opt code promo saisi
+  Client -> S : appliquerCodePromo(code)
+  alt code valide
+    S --> Client : réduction appliquée
+  else code invalide ou expiré
+    S --> Client : code refusé
+  end
+end
+opt livraison programmée
+  Client -> S : programmerLivraison(dateHeure)
+  break créneau hors délai ou restaurant fermé à cette heure
+    S --> Client : créneau refusé
+  end
+  S --> Client : créneau retenu
+end
+S --> Client : récapitulatif, montant total, moyens de paiement
+Client -> S : confirmerCommande(modePaiement)
+alt carte
+  S -> P : débiterCarte(montantTotal)
+  P --> S : accord
+else portefeuille
+  S -> P : débiterPortefeuille(montantTotal)
+  P --> S : accord
+else espèces
+  break total > 60 DT ou commande déjà refusée à la livraison
+    S --> Client : motif du refus des espèces
+  end
+end
+break débit refusé
+  S --> Client : paiement refusé
+end
+S ->> Client : notifierConfirmation(numéro de commande, heure de livraison)
+@enduml

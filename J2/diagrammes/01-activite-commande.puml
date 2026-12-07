@@ -1,0 +1,78 @@
+@startuml
+!include style.iuml
+skinparam activity {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+  DiamondBackgroundColor #FFFFE0
+  DiamondBorderColor #000000
+}
+skinparam swimlane {
+  BorderColor #000000
+  TitleFontStyle bold
+}
+|Client|
+|FoodRush|
+|Livreur|
+|Restaurateur|
+|Client|
+start
+:Choisir un restaurant et des plats;
+:Valider le panier;
+|FoodRush|
+if () then ([sinon])
+  |Client|
+  :Modifier le panier;
+  stop
+else ([restaurant ouvert, plats disponibles, montant ≥ 10 DT])
+  |FoodRush|
+  :Calculer le montant total;
+endif
+|Client|
+:Choisir le mode de paiement;
+|FoodRush|
+if () then ([carte ou portefeuille])
+  :Débiter le client;
+  if () then ([débit refusé])
+    stop
+  else ([débit accordé])
+    :Commande &#91;payée&#93;]
+  endif
+else ([espèces acceptées])
+  :Commande &#91;à payer à la livraison&#93;]
+endif
+:Transmettre la commande au restaurant;
+|Restaurateur|
+if () then ([refuse ou ne répond pas en 5 min])
+  |FoodRush|
+  :Annuler et rembourser si payée;
+  :Commande &#91;annulée&#93;]
+  stop
+else ([accepte])
+  |Restaurateur|
+  :Indiquer le temps de préparation;
+endif
+fork
+  |FoodRush|
+  :Chercher un livreur;
+  |Livreur|
+  :Accepter la course;
+fork again
+  |Restaurateur|
+  :Préparer la commande;
+  :Signaler la commande prête;
+end fork
+|Livreur|
+:Récupérer la commande;
+|FoodRush|
+:Commande &#91;en livraison&#93;]
+:Notifier le client;
+|Livreur|
+:Remettre la commande;
+|Client|
+:Communiquer le code;
+|Livreur|
+:Saisir le code;
+|FoodRush|
+:Commande &#91;livrée&#93;]
+stop
+@enduml

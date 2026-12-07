@@ -1,0 +1,57 @@
+@startuml
+!include style.iuml
+skinparam node {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 80
+node "Smartphone du client" as D1 <<device>> {
+  artifact "foodrush-client.apk" as A1 <<artifact>>
+}
+node "Smartphone du livreur" as D3 <<device>> {
+  artifact "foodrush-livreur.apk" as A3 <<artifact>>
+}
+node "Smartphone du restaurant" as D2 <<device>> {
+  artifact "foodrush-restaurant.apk" as A2 <<artifact>>
+}
+node "Poste du back-office" as D4 <<device>> {
+  node "Navigateur" as NV <<executionEnvironment>> {
+    artifact "backoffice.js" as A4 <<artifact>>
+  }
+}
+node "Répartiteur de charge" as LB <<device>>
+node "Serveur d'application" as SA <<device>> {
+  node "Docker" as DK <<executionEnvironment>> {
+    artifact "comptes.jar" as J1 <<artifact>>
+    artifact "catalogue.jar" as J2 <<artifact>>
+    artifact "commandes.jar" as J3 <<artifact>>
+    artifact "livraison.jar" as J4 <<artifact>>
+    artifact "reclamations.jar" as J5 <<artifact>>
+    artifact "versements.jar" as J6 <<artifact>>
+    artifact "notifications.jar" as J7 <<artifact>>
+  }
+}
+node "Serveur BD" as BD <<device>> {
+  artifact "foodrush.sql" as A7 <<artifact>>
+}
+node "SystemePaiement (externe)" as SP <<device>>
+node "ServiceCartographie (externe)" as SC <<device>>
+
+D1 "*" -- "1" LB : <<HTTPS>>
+D3 "*" -- "1" LB : <<HTTPS>>
+D2 "*" -- "1" LB : <<HTTPS>>
+D4 "*" -- "1" LB : <<HTTPS>>
+LB "1" -- "2..*" SA : <<HTTPS>>
+SA -- "1" BD : <<JDBC>>
+SA -- SP : <<HTTPS>>
+SA -- SC : <<HTTPS>>
+J1 -[hidden]- J2
+J3 -[hidden]- J4
+J5 -[hidden]- J6
+@enduml

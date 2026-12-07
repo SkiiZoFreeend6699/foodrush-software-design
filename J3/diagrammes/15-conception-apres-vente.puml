@@ -1,0 +1,45 @@
+@startuml
+!include style.iuml
+hide empty members
+class Evaluation {
+  - noteRestaurant : int
+  - noteLivreur : int
+  - commentaire : String
+  - pourboire : double = 0
+  + «create» Evaluation(c : Commande, noteR : int, noteL : int)
+}
+class Reclamation {
+  - dateHeure : Date
+  - type : TypeProbleme
+  - description : String
+  - statut : StatutReclamation
+  - decision : Decision
+  - montantRembourse : double
+  + «create» Reclamation(c : Commande, t : TypeProbleme, d : String)
+  + {static} listerEnAttente() : Reclamation [*]
+  + ajouterArticle(lc : LigneCommande) : void
+  + affecterAgent(a : AgentSupport) : void
+  + getCommande() : Commande
+  + cloturer(d : Decision, montant : double) : void
+}
+class Versement {
+  - semaine : int
+  - dateVersement : Date
+  - montantBrut : double
+  - commission : double
+  + calculerMontantNet() : double
+}
+class Commande
+class LigneCommande
+class AgentSupport
+class BonAchat
+class Restaurant
+class Livreur
+Evaluation "0..1" --> "1" Commande : évalue >
+Reclamation "*" --> "1" Commande : concerne >
+Reclamation "*" --> "*" LigneCommande : porte sur >
+Reclamation "*" --> "0..1" AgentSupport : est traitée par >
+Reclamation "0..1" --> "0..1" BonAchat : donne lieu à >
+Versement "*" --> "0..1" Restaurant : est versé à >
+Versement "*" --> "0..1" Livreur : est versé à >
+@enduml

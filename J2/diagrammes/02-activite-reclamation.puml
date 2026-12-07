@@ -1,0 +1,46 @@
+@startuml
+!include style.iuml
+skinparam activity {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+  DiamondBackgroundColor #FFFFE0
+  DiamondBorderColor #000000
+}
+skinparam swimlane {
+  BorderColor #000000
+  TitleFontStyle bold
+}
+|Client|
+start
+:Choisir la commande concernée;
+:Décrire le problème;
+|FoodRush|
+if () then ([sinon])
+  |Client|
+  :Prendre connaissance du refus;
+  stop
+else ([commande livrée, ou en livraison et en retard])
+  |FoodRush|
+  :Enregistrer la réclamation;
+  :Commande &#91;en réclamation&#93;]
+  :Prévenir le support;
+endif
+|AgentSupport|
+:Examiner la réclamation;
+:Choisir la décision;
+|FoodRush|
+if () then ([remboursement total ou partiel])
+  :Rembourser le client;
+  :Commande &#91;remboursée&#93;]
+else ([bon d'achat ou rejet])
+  if () then ([bon d'achat])
+    :Créer le bon d'achat;
+  else ([rejet])
+  endif
+  :Commande &#91;livrée&#93;]
+endif
+:Clôturer la réclamation;
+|Client|
+:Recevoir la décision;
+stop
+@enduml

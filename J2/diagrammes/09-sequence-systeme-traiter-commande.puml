@@ -1,0 +1,35 @@
+@startuml
+!include style.iuml
+hide footbox
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow false
+actor Restaurateur
+participant ":FoodRush" as S
+participant "«acteur»\nSystemePaiement" as P
+S ->> Restaurateur : signalerNouvelleCommande(numéro)
+break aucune réponse en 5 min
+  opt commande payée
+    S -> P : rembourser(montantTotal)
+    P --> S : remboursement confirmé
+  end
+  S ->> Restaurateur : notifierAnnulation(numéro)
+end
+Restaurateur -> S : consulterCommande(numéro)
+break commande annulée par le client
+  S --> Restaurateur : commande retirée
+end
+S --> Restaurateur : plats, options, suppléments
+alt commande acceptée
+  Restaurateur -> S : accepterCommande(tempsPréparation)
+  S --> Restaurateur : heure estimée de retrait
+  Restaurateur -> S : signalerCommandePrête()
+  S --> Restaurateur : livreur attendu
+else commande refusée
+  Restaurateur -> S : refuserCommande()
+  opt commande payée
+    S -> P : rembourser(montantTotal)
+    P --> S : remboursement confirmé
+  end
+  S --> Restaurateur : commande annulée
+end
+@enduml

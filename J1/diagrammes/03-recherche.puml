@@ -1,0 +1,21 @@
+@startuml 02-recherche
+!include style.iuml
+left to right direction
+title Paquetage 2 - Recherche et panier
+
+actor Client
+rectangle "ServiceCartographie" <<acteur>> as SC
+
+rectangle "FoodRush - Recherche et panier" {
+  usecase "Rechercher un restaurant" as Rechercher
+  usecase "Filtrer les restaurants" as Filtrer
+  usecase "Composer son panier" as Panier
+}
+
+Client -- Rechercher
+Client -- Panier
+
+Filtrer ..> Rechercher : <<extend>>
+
+Rechercher -- SC : <<secondary>>
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+!include style.iuml
+
+hide <<note>> stereotype
+skinparam class<<note>> {
+  BackgroundColor #FFF3D6
+  RoundCorner 0
+}
+class Client
+class Commande
+class LigneCommande
+class Evaluation {
+  noteRestaurant
+  noteLivreur
+  commentaire
+  pourboire = 0
+}
+class Reclamation {
+  dateHeure
+  type
+  description
+  statut
+  decision
+  montantRembourse
+}
+class AgentSupport
+class BonAchat
+class Versement {
+  semaine
+  dateVersement
+  montantBrut
+  commission
+  /montantNet
+}
+class Restaurant
+class Livreur
+Client "1" -- "*" BonAchat : possède >
+Client "1" -- "*" Commande : passe >
+Commande "*" -- "1" Restaurant : auprès de >
+Commande "1" *-- "1..*" LigneCommande : contient >
+Livreur "*" -- "*" Commande : est sollicité pour >
+Livreur "0..1" -- "*" Commande : livre >
+Commande "1" -- "0..1" Evaluation : reçoit >
+Commande "1" -- "*" Reclamation : fait l'objet de >
+Reclamation "*" -- "*" LigneCommande : porte sur >
+AgentSupport "0..1" -- "*" Reclamation : traite >
+Reclamation "0..1" -- "0..1" BonAchat : donne lieu à >
+Versement "*" -- "0..1" Restaurant : est versé à >
+Versement "*" -- "0..1" Livreur : est versé à >
+class "{ 1 ≤ noteRestaurant ≤ 5 }\n{ 1 ≤ noteLivreur ≤ 5 }" as Nn <<note>>
+Evaluation .right. Nn
+
+@enduml

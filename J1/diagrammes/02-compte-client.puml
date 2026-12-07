@@ -1,0 +1,21 @@
+@startuml 01-compte-client
+!include style.iuml
+left to right direction
+title Paquetage 1 - Gestion du compte client
+
+actor Client
+
+rectangle "FoodRush - Gestion du compte client" {
+  usecase "S'inscrire" as Inscrire
+  usecase "Gérer ses adresses" as Adresses
+  usecase "Prouver son statut étudiant" as Statut
+  usecase "S'authentifier" as Auth
+}
+
+Client -- Inscrire
+Client -- Adresses
+Client -- Statut
+
+Adresses ..> Auth : <<include>>
+Statut ..> Auth : <<include>>
+@enduml

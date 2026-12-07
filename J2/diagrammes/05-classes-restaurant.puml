@@ -1,0 +1,67 @@
+@startuml
+!include style.iuml
+
+hide <<note>> stereotype
+skinparam class<<note>> {
+  BackgroundColor #FFF3D6
+  RoundCorner 0
+}
+class Restaurateur
+class ResponsableOperations
+class ZoneLivraison {
+  nom
+  rayonKm
+}
+class Restaurant {
+  nom
+  typeCuisine
+  tauxCommission
+  /estOuvert
+  /noteMoyenne
+}
+class Adresse
+class Horaire {
+  jour
+  heureOuverture
+  heureFermeture
+}
+class Plat {
+  nom
+  description
+  prix
+  enRupture
+}
+class Option {
+  nom
+  prixSupplement
+  type
+}
+class Promotion {
+  code
+  pourcentage
+  dateDebut
+  dateFin
+}
+class Client
+class Panier {
+  dateCreation
+}
+class LignePanier {
+  quantite
+}
+Client "0..1" -- "*" Adresse : enregistre >
+Client "1" -- "0..1" Panier : compose >
+Restaurateur "1..*" -- "1" Restaurant : gère >
+Restaurant "0..1" -- "1" Adresse : est situé à >
+Restaurant "1" *-- "*" Horaire : ouvre selon >
+Restaurant "1" *-- "*" Plat : propose >
+Plat "1" *-- "*" Option : propose >
+Restaurant "1" -- "*" Promotion : crée >
+ResponsableOperations "1" -- "*" ZoneLivraison : définit >
+ZoneLivraison "1" -- "*" Restaurant : couvre >
+Panier "*" -- "1" Restaurant : auprès de >
+Panier "1" *-- "1..*" LignePanier : contient >
+LignePanier "*" -- "1" Plat : concerne >
+LignePanier "*" -- "*" Option : retient >
+
+@enduml

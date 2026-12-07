@@ -1,0 +1,35 @@
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+  ArrowColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFE0
+  ParticipantBorderColor #000000
+  LifeLineBorderColor #000000
+  ActorBorderColor #000000
+  ActorBackgroundColor #FFFFFF
+  ArrowColor #000000
+  GroupBorderColor #000000
+  GroupBackgroundColor #F2F2F2
+}
+skinparam arrowColor #000000
+skinparam dpi 150
+hide circle
+hide empty methods
+hide empty members
+skinparam BoundaryBackgroundColor #FFFFE0
+skinparam ControlBackgroundColor #FFFFE0
+skinparam EntityBackgroundColor #FFFFE0
+skinparam BoundaryBorderColor #000000
+skinparam ControlBorderColor #000000
+skinparam EntityBorderColor #000000
+skinparam sequenceMessageAlign left

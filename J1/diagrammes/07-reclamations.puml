@@ -1,0 +1,27 @@
+@startuml 06-reclamations
+!include style.iuml
+left to right direction
+title Paquetage 6 - Réclamations et évaluation
+
+actor Client
+actor AgentSupport
+
+rectangle "FoodRush - Réclamations et évaluation" {
+  usecase "Évaluer une commande" as Evaluer
+  usecase "Signaler un problème" as Signaler
+  usecase "Traiter une réclamation" as Traiter
+  usecase "Laisser un pourboire" as Pourboire
+  usecase "S'authentifier" as Auth
+}
+rectangle "SystemePaiement" <<acteur>> as SP
+
+Client -- Evaluer
+Client -- Signaler
+AgentSupport -- Traiter
+Evaluer <.. Pourboire : <<extend>>
+Evaluer ..> Auth : <<include>>
+Signaler ..> Auth : <<include>>
+Traiter ..> Auth : <<include>>
+Pourboire -- SP : <<secondary>>
+Traiter -- SP : <<secondary>>
+@enduml

@@ -1,0 +1,30 @@
+@startuml 05-livraison
+!include style.iuml
+left to right direction
+title Paquetage 5 - Livraison
+
+actor Livreur
+actor Client
+rectangle "ServiceCartographie" <<acteur>> as SC
+
+rectangle "FoodRush - Livraison" {
+  usecase "Changer sa disponibilité" as Dispo
+  usecase "Effectuer une livraison" as Livrer
+  usecase "Consulter ses courses et gains" as Gains
+  usecase "Suivre une commande" as Suivre
+  usecase "S'authentifier" as Auth
+}
+
+Livreur -- Dispo
+Livreur -- Livrer
+Livreur -- Gains
+Client -- Suivre
+
+Dispo ..> Auth : <<include>>
+Livrer ..> Auth : <<include>>
+Gains ..> Auth : <<include>>
+Suivre ..> Auth : <<include>>
+
+Livrer -- SC : <<secondary>>
+Suivre -- SC : <<secondary>>
+@enduml

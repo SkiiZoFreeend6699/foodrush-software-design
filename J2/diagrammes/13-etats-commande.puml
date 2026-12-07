@@ -1,0 +1,41 @@
+@startuml
+!include style.iuml
+skinparam state {
+  BackgroundColor #FFFFE0
+  BorderColor #000000
+  ArrowColor #000000
+}
+hide empty description
+state "Payée" as Payee
+state "À payer à la livraison" as APayer
+state "Prise en charge par le restaurant" as PEC {
+  state "Acceptée" as Acceptee
+  state "En préparation" as EnPrep
+  state "Prête" as Prete
+  [*] --> Acceptee
+  Acceptee --> EnPrep : / notifierClient()
+  EnPrep --> Prete : signalerCommandePrête()
+}
+state "En livraison" as EnLiv
+state "Livrée" as Livree
+state "Annulée" as Annulee
+state "En réclamation" as EnRecl
+state "Remboursée" as Remb
+[*] --> Payee : confirmerCommande(modePaiement)\n[carte ou portefeuille, débit accordé]
+[*] --> APayer : confirmerCommande(modePaiement)\n[espèces acceptées]
+Payee --> PEC : accepterCommande(tempsPréparation)
+APayer --> PEC : accepterCommande(tempsPréparation)
+Prete --> EnLiv : confirmerRécupération()
+EnLiv --> Livree : saisirCode(code) [code correct]
+Payee --> Annulee : refuserCommande() ou after(5 min)\nou annulerCommande() / rembourser()
+APayer --> Annulee : refuserCommande() ou after(5 min)\nou annulerCommande()
+PEC --> Annulee : annulerCommande() [accord du support]\n/ rembourser()
+EnLiv --> Annulee : signalerRefusClient()
+EnLiv --> EnRecl : validerSignalement() [retard]
+Livree --> EnRecl : validerSignalement()
+EnRecl --> Remb : clôturerRéclamation(décision)\n[remboursement total ou partiel] / rembourser()
+EnRecl --> Livree : clôturerRéclamation(décision)\n[bon d'achat ou rejet]
+Livree --> [*]
+Annulee --> [*]
+Remb --> [*]
+@enduml

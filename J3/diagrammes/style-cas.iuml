@@ -1,0 +1,27 @@
+' Style commun : notation du cours (chapitre 2)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam usecase {
+  BackgroundColor #FFFFC0
+  BorderColor #000000
+  ArrowColor #000000
+}
+skinparam actor {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #000000
+  BackgroundColor #FFFFFF
+}
+skinparam package {
+  BorderColor #555555
+  BackgroundColor #FAFAFA
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam arrowColor #000000
+skinparam dpi 150

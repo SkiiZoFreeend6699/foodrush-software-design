@@ -1,0 +1,60 @@
+@startuml
+!include style.iuml
+
+hide <<note>> stereotype
+skinparam class<<note>> {
+  BackgroundColor #FFF3D6
+  RoundCorner 0
+}
+abstract class "Utilisateur {abstract}" as Utilisateur {
+  nom
+  email
+  telephone
+  motDePasse
+}
+class Client {
+  estEtudiant
+  pointsFidelite
+  nbRefusLivraison
+  /estAbonne
+}
+class Restaurateur
+class Livreur {
+  vehicule
+  etat
+  nbRefusConsecutifs
+  finSuspension
+  latitude
+  longitude
+  /noteMoyenne
+}
+class AgentSupport
+class ResponsableOperations
+class Adresse {
+  rue
+  ville
+  codePostal
+  latitude
+  longitude
+}
+class Abonnement {
+  dateDebut
+  dateFin
+  prixMensuel
+}
+class BonAchat {
+  code
+  valeur
+  dateExpiration
+  origine
+}
+Utilisateur <|-- Client
+Utilisateur <|-- Restaurateur
+Utilisateur <|-- Livreur
+Utilisateur <|-- AgentSupport
+Utilisateur <|-- ResponsableOperations
+Client "0..1" -- "*" Adresse : enregistre >
+Client "1" -- "*" Abonnement : souscrit >
+Client "1" -- "*" BonAchat : possède >
+
+@enduml

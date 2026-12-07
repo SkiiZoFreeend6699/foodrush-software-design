@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+hide footbox
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow false
+actor Client
+participant ":FoodRush" as S
+Client -> S : sélectionnerCommande(numéro)
+break réclamation déjà ouverte
+  S --> Client : état de la réclamation
+end
+S --> Client : types de problème
+Client -> S : choisirTypeProblème(type)
+opt article manquant ou commande abîmée
+  Client -> S : indiquerArticles(articles)
+end
+Client -> S : décrireProblème(description)
+Client -> S : validerSignalement()
+opt aucun article indiqué pour un article manquant ou abîmé
+  S --> Client : demande de complément
+  Client -> S : indiquerArticles(articles)
+  Client -> S : validerSignalement()
+end
+S --> Client : réclamation enregistrée
+@enduml

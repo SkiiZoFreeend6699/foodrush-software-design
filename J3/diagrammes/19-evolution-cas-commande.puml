@@ -1,0 +1,51 @@
+@startuml
+!include style-cas.iuml
+left to right direction
+title Paquetage 3 - Commande et paiement (après évolution)
+
+actor Client
+rectangle "Horloge" <<acteur>> as Horloge
+actor AgentSupport
+rectangle "SystemePaiement" <<acteur>> as SP
+rectangle "ServiceCartographie" <<acteur>> as SC
+
+rectangle "FoodRush - Commande et paiement" {
+  usecase "Passer une commande\n--\npoints d'extension :\ncode promo, heure de livraison" as Commander
+  usecase "Appliquer un code promo" as Promo
+  usecase "Programmer la livraison" as Prog #FFE8A0
+  usecase "Transmettre une\ncommande programmée" as Trans #FFE8A0
+  usecase "Payer" as Payer
+  usecase "Payer par carte" as Carte
+  usecase "Payer par portefeuille" as Portefeuille
+  usecase "Payer en espèces\nà la livraison" as Especes
+  usecase "Annuler une commande" as Annuler
+  usecase "Demander l'accord\ndu support" as Accord
+  usecase "S'authentifier" as Auth
+}
+
+Client -- Commander
+Client -- Annuler
+Horloge -- Trans
+
+Commander ..> Payer : <<include>>
+Commander ..> Auth : <<include>>
+Annuler ..> Auth : <<include>>
+Promo ..> Commander : <<extend>>
+Prog ..> Commander : <<extend>>
+Accord ..> Annuler : <<extend>>
+
+Carte --|> Payer
+Portefeuille --|> Payer
+Especes --|> Payer
+
+note right of Prog
+  condition : le client choisit
+  une heure de livraison
+end note
+
+Commander -- SC : <<secondary>>
+Carte -- SP : <<secondary>>
+Portefeuille -- SP : <<secondary>>
+Accord -- AgentSupport : <<secondary>>
+Annuler -- SP : <<secondary>>
+@enduml

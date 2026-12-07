@@ -1,0 +1,54 @@
+@startuml
+!include style.iuml
+
+hide <<note>> stereotype
+skinparam class<<note>> {
+  BackgroundColor #FFF3D6
+  RoundCorner 0
+}
+class Client
+class Commande {
+  numero {readOnly}
+  dateHeure
+  statut
+  modePaiement
+  montantPlats
+  reduction
+  distanceKm
+  fraisLivraison
+  /montantTotal
+  tempsPreparation
+  codeConfirmation {readOnly}
+}
+class LigneCommande {
+  quantite
+  prixUnitaire
+  /sousTotal
+}
+class Plat
+class Option
+class Restaurant
+class Adresse
+class Promotion
+class Livreur
+class PropositionCourse {
+  dateHeure
+  reponse
+}
+Client "0..1" -- "*" Adresse : enregistre >
+Restaurant "0..1" -- "1" Adresse : est situé à >
+Restaurant "1" *-- "*" Plat : propose >
+Plat "1" *-- "*" Option : propose >
+Restaurant "1" -- "*" Promotion : crée >
+Client "1" -- "*" Commande : passe >
+Commande "*" -- "1" Restaurant : auprès de >
+Commande "*" -- "1" Adresse : est livrée à >
+Commande "*" -- "0..1" Promotion : bénéficie de >
+Commande "1" *-- "1..*" LigneCommande : contient >
+LigneCommande "*" -- "1" Plat : concerne >
+LigneCommande "*" -- "*" Option : retient >
+Livreur "*" -- "*" Commande : est sollicité pour >
+(Livreur, Commande) .. PropositionCourse
+Livreur "0..1" -- "*" Commande : livre >
+
+@enduml
