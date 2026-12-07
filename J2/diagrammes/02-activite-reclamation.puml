@@ -15,18 +15,22 @@ start
 :Choisir la commande concernée;
 :Décrire le problème;
 |FoodRush|
-if () then ([sinon])
-  |Client|
-  :Prendre connaissance du refus;
-  stop
-else ([commande livrée, ou en livraison et en retard])
-  |FoodRush|
-  :Enregistrer la réclamation;
-  :Commande &#91;en réclamation&#93;]
-  :Prévenir le support;
-endif
+:Enregistrer la réclamation;
+:Prévenir le support;
 |AgentSupport|
 :Examiner la réclamation;
+if () then ([sinon])
+  :Refuser la réclamation;
+  |Client|
+  :Recevoir le motif du refus;
+  stop
+else ([article manquant, retard ou commande abîmée])
+  |AgentSupport|
+  :Retenir la réclamation;
+endif
+|FoodRush|
+:Commande &#91;en réclamation&#93;]
+|AgentSupport|
 :Choisir la décision;
 |FoodRush|
 if () then ([remboursement total ou partiel])

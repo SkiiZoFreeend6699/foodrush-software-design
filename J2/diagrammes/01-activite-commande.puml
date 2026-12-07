@@ -28,16 +28,23 @@ else ([restaurant ouvert, plats disponibles, montant ≥ 10 DT])
   :Calculer le montant total;
 endif
 |Client|
-:Choisir le mode de paiement;
-|FoodRush|
-if () then ([carte ou portefeuille])
-  :Débiter le client;
-  if () then ([débit refusé])
+repeat
+  if () then ([abandonner])
     stop
-  else ([débit accordé])
-    :Commande &#91;payée&#93;]
+  else ([payer])
   endif
-else ([espèces acceptées])
+  :Choisir le mode de paiement;
+  |FoodRush|
+  if () then ([carte ou portefeuille])
+    :Débiter le client;
+  else ([espèces])
+    :Vérifier le montant et l'historique du client;
+  endif
+backward :Indiquer le motif du refus;
+repeat while () is ([débit ou espèces refusés]) not ([paiement accepté])
+if () then ([carte ou portefeuille])
+  :Commande &#91;payée&#93;]
+else ([espèces])
   :Commande &#91;à payer à la livraison&#93;]
 endif
 :Transmettre la commande au restaurant;
@@ -67,7 +74,26 @@ end fork
 :Commande &#91;en livraison&#93;]
 :Notifier le client;
 |Livreur|
-:Remettre la commande;
+:Présenter la commande au client;
+if () then ([le client refuse la commande])
+  :Signaler le refus du client;
+  |FoodRush|
+  :Enregistrer le refus sur le compte du client;
+  :Informer le support;
+  :Commande &#91;annulée&#93;]
+  stop
+else ([le client accepte la commande])
+  |Livreur|
+  :Remettre la commande;
+endif
+|Livreur|
+if () then ([espèces])
+  |Client|
+  :Payer en espèces;
+  |Livreur|
+  :Encaisser le paiement;
+else ([payée])
+endif
 |Client|
 :Communiquer le code;
 |Livreur|

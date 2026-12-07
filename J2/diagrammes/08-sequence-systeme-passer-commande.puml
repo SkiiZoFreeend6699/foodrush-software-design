@@ -25,20 +25,23 @@ opt code promo saisi
   end
 end
 S --> Client : récapitulatif, montant total, moyens de paiement
-Client -> S : confirmerCommande(modePaiement)
-alt carte
-  S -> P : débiterCarte(montantTotal)
-  P --> S : accord
-else portefeuille
-  S -> P : débiterPortefeuille(montantTotal)
-  P --> S : accord
-else espèces
-  break total > 60 DT ou commande déjà refusée à la livraison
-    S --> Client : motif du refus des espèces
+loop jusqu'à un paiement accepté
+  Client -> S : confirmerCommande(modePaiement)
+  alt carte
+    S -> P : débiterCarte(montantTotal)
+    P --> S : résultat du débit
+  else portefeuille
+    S -> P : débiterPortefeuille(montantTotal)
+    P --> S : résultat du débit
+  else espèces
+    note over S : vérification du total (60 DT au plus)\net de l'historique du client (RM-11, RM-12)
   end
-end
-break débit refusé
-  S --> Client : paiement refusé
+  opt débit refusé, ou espèces refusées : total > 60 DT ou commande déjà refusée à la livraison
+    S --> Client : motif du refus, moyens de paiement
+    break le client abandonne
+      note over Client, S : aucune commande n'est enregistrée
+    end
+  end
 end
 S ->> Client : notifierConfirmation(numéro de commande)
 @enduml

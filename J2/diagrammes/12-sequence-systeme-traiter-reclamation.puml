@@ -10,12 +10,21 @@ AgentSupport -> S : consulterRéclamations()
 S --> AgentSupport : réclamations en attente
 AgentSupport -> S : ouvrirRéclamation(réclamation)
 S --> AgentSupport : réclamation, détail et historique de la commande
+break problème autre qu'un article manquant, un retard ou une commande abîmée
+  AgentSupport -> S : refuserRéclamation(motif)
+  S -> S : clôturerRéclamation()
+  S -> S : notifierClient(motif)
+  S --> AgentSupport : réclamation clôturée, client informé du motif
+end
+AgentSupport -> S : retenirRéclamation()
+S -> S : passerEnRéclamation(commande)
 alt remboursement total
   AgentSupport -> S : rembourserTotalement()
 else remboursement partiel
   AgentSupport -> S : rembourserPartiellement(montant)
 else bon d'achat
   AgentSupport -> S : offrirBonAchat(valeur)
+  S -> S : créerBonAchat(valeur)
 else rejet
   AgentSupport -> S : rejeterRéclamation(motif)
 end
@@ -26,9 +35,12 @@ opt remboursement décidé
     break remboursement échoué
       S --> AgentSupport : échec, réclamation toujours ouverte
     end
+    S -> S : passerRemboursée(commande)
   else commande payée en espèces
-    S --> AgentSupport : bon d'achat créé à la place
+    S -> S : créerBonAchat(montant)
   end
 end
+S -> S : clôturerRéclamation()
+S -> S : notifierClient(décision)
 S --> AgentSupport : réclamation clôturée
 @enduml

@@ -21,5 +21,7 @@ opt aucun article indiqué pour un article manquant ou abîmé
   Client -> S : indiquerArticles(articles)
   Client -> S : validerSignalement()
 end
+S -> S : enregistrerRéclamation(type, articles, description)
+S -> S : transmettreAuSupport(réclamation)
 S --> Client : réclamation enregistrée
 @enduml

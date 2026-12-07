@@ -21,9 +21,12 @@ end
 S --> Restaurateur : plats, options, suppléments
 alt commande acceptée
   Restaurateur -> S : accepterCommande(tempsPréparation)
-  S --> Restaurateur : heure estimée de retrait
+  S --> Restaurateur : commande acceptée, en préparation
+  S -> S : notifierClient(heureEstimée)
+  S -> S : lancerRechercheLivreur()
   Restaurateur -> S : signalerCommandePrête()
-  S --> Restaurateur : livreur attendu
+  S --> Restaurateur : commande prête
+  S -> S : notifierLivreurEtClient()
 else commande refusée
   Restaurateur -> S : refuserCommande()
   opt commande payée
