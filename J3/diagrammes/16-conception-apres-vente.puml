@@ -19,6 +19,9 @@ class Reclamation {
   + {static} listerEnAttente() : Reclamation [*]
   + ajouterArticle(lc : LigneCommande) : void
   + affecterAgent(a : AgentSupport) : void
+  + refuser(motif : String) : void
+  + retenir() : void
+  + rejeter(motif : String) : void
   + getCommande() : Commande
   + cloturer(d : Decision, montant : double) : void
 }
@@ -28,6 +31,24 @@ class Versement {
   - montantBrut : double
   - commission : double
   + calculerMontantNet() : double
+}
+enum TypeProbleme <<enumeration>> {
+  ARTICLE_MANQUANT
+  RETARD
+  COMMANDE_ABIMEE
+  AUTRE
+}
+enum StatutReclamation <<enumeration>> {
+  EN_ATTENTE
+  REFUSEE
+  RETENUE
+  CLOTUREE
+}
+enum Decision <<enumeration>> {
+  REMBOURSEMENT_TOTAL
+  REMBOURSEMENT_PARTIEL
+  BON_ACHAT
+  REJET
 }
 class Commande
 class LigneCommande

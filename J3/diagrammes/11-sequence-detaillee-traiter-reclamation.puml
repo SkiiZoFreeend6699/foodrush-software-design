@@ -6,33 +6,42 @@ boundary ":EcranSupport" as E
 control ":CtrlSupport" as K
 entity "r:Reclamation" as R
 entity "c:Commande" as C
-participant "m:MoyenDePaiement" as M
-participant "«acteur»\nSystemePaiement" as SP
-boundary ":ServiceNotification" as N
+entity "pa:Paiement" as M
 
 AgentSupport -> E : consulterReclamations()
 E -> K : listerReclamations()
 K -> R : liste := listerEnAttente()
+R --> K : liste
 K --> E : réclamations en attente
 E --> AgentSupport : afficherListe()
 AgentSupport -> E : ouvrirReclamation(r)
 E -> K : ouvrirReclamation(r, agent)
 K -> R : affecterAgent(agent)
 K -> R : c := getCommande()
+R --> K : c
 K -> C : historique := getHistorique()
+C --> K : historique
 K --> E : réclamation, détail et historique
 E --> AgentSupport : afficherReclamation()
+AgentSupport -> E : retenirReclamation()
+E -> K : retenirReclamation(r)
+K -> R : retenir()
+K -> C : passerEnReclamation()
+K --> E : décisions possibles
+E --> AgentSupport : afficherDecisions()
 AgentSupport -> E : rembourserTotalement()
 E -> K : decider(r, REMBOURSEMENT_TOTAL, 0)
 K -> C : montant := getMontantTotal()
-K -> C : m := getMoyenPaiement()
+C --> K : montant
+K -> C : pa := getPaiement()
+C --> K : pa
 K -> M : ok := rembourser(montant)
-M -> SP : rembourser(montant)
-SP --> M : remboursement confirmé
+M --> K : ok
 K -> R : cloturer(REMBOURSEMENT_TOTAL, montant)
 K -> C : marquerRemboursee()
 K -> C : cl := getClient()
-K ->> N : notifier(cl, remboursement)
+C --> K : cl
+K -> K : notifier(cl, remboursement)
 K --> E : réclamation clôturée
 E --> AgentSupport : afficherCloture()
 @enduml

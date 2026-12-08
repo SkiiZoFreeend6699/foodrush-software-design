@@ -3,14 +3,16 @@
 left to right direction
 skinparam nodesep 25
 actor "Livreur" as A
-boundary "EcranCourse\n<size:10>accepterCourse(), confirmerRecuperation(), saisirCode()</size>" as B
+boundary "EcranCourse\n<size:10>accepterCourse(), refuserCourse(), envoyerPosition(),</size>\n<size:10>confirmerRecuperation(), signalerRefusClient(),</size>\n<size:10>confirmerEncaissement(), saisirCode()</size>" as B
 control "CtrlLivraison" as K
 entity "Commande" as E0
 entity "Livreur" as E1
 entity "PropositionCourse" as E2
+entity "Client" as E3
 A -- B
 B -- K
 K -- E0
 K -- E1
 K -- E2
+K -- E3
 @enduml

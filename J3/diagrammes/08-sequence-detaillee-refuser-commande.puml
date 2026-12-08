@@ -1,0 +1,33 @@
+@startuml
+!include style.iuml
+hide footbox
+actor Restaurateur
+boundary ":EcranCommandesRestaurant" as E
+control ":CtrlTraitementCommande" as K
+entity "c:Commande" as C
+entity "pa:Paiement" as M
+
+Restaurateur -> E : consulterCommande(numero)
+E -> K : consulterCommande(numero)
+K -> C : c := trouver(numero)
+C --> K : c
+K -> C : detail := getDetail()
+C --> K : detail
+K --> E : plats, options, suppléments
+E --> Restaurateur : afficherDetail()
+Restaurateur -> E : refuserCommande()
+E -> K : refuserCommande(c)
+K -> C : refuser()
+C -> C : changerStatut(ANNULEE)
+K -> C : pa := getPaiement()
+C --> K : pa
+K -> C : montant := getMontantTotal()
+C --> K : montant
+K -> M : ok := rembourser(montant)
+M --> K : ok
+K -> C : cl := getClient()
+C --> K : cl
+K -> K : notifier(cl, commande refusée)
+K --> E : commande annulée
+E --> Restaurateur : afficherAnnulation()
+@enduml

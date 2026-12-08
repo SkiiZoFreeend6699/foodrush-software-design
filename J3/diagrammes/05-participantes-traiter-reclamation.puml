@@ -3,14 +3,20 @@
 left to right direction
 skinparam nodesep 25
 actor "AgentSupport" as A
-boundary "EcranSupport\n<size:10>consulterReclamations(), rembourserTotalement()</size>" as B
+boundary "EcranSupport\n<size:10>consulterReclamations(), ouvrirReclamation(),</size>\n<size:10>refuserReclamation(), retenirReclamation(),</size>\n<size:10>rembourserTotalement(), rembourserPartiellement(),</size>\n<size:10>offrirBonAchat(), rejeterReclamation()</size>" as B
 control "CtrlSupport" as K
 entity "Reclamation" as E0
 entity "Commande" as E1
 entity "AgentSupport" as E2
+entity "Client" as E3
+entity "BonAchat" as E4
+entity "Paiement" as E5
 A -- B
 B -- K
 K -- E0
 K -- E1
 K -- E2
+K -- E3
+K -- E4
+K -- E5
 @enduml

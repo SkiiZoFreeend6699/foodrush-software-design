@@ -34,6 +34,7 @@ class Promotion {
   - pourcentage : double
   - dateDebut : Date
   - dateFin : Date
+  + {static} trouver(code : String) : Promotion
   + estValide(date : Date) : boolean
 }
 class ZoneLivraison {
@@ -47,6 +48,19 @@ class Adresse {
   - codePostal : String
   - latitude : double
   - longitude : double
+}
+enum JourSemaine <<enumeration>> {
+  LUNDI
+  MARDI
+  MERCREDI
+  JEUDI
+  VENDREDI
+  SAMEDI
+  DIMANCHE
+}
+enum TypeOption <<enumeration>> {
+  OPTION
+  SUPPLEMENT
 }
 Restaurant "1" *--> "*" Horaire : ouvre selon >
 Restaurant "1" *--> "*" Plat : propose >

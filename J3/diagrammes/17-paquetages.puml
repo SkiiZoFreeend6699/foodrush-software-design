@@ -15,24 +15,21 @@ package controle {
   class CtrlReclamation
   class CtrlSupport
 }
-package services {
-  class ServiceNotification
-  class PasserelleCartographie
-}
 package apresVente {
   class Evaluation
   class Reclamation
+  enum StatutReclamation
+  enum Decision
 }
 package commandes {
   class Commande
   class LigneCommande
   class PropositionCourse
+  enum StatutCommande
+  enum ReponseProposition
 }
 package paiement {
-  interface MoyenDePaiement
-  class PaiementCarte
-  class PaiementPortefeuille
-  class PaiementEspeces
+  class Paiement
 }
 package finance {
   class Versement
@@ -48,6 +45,8 @@ package comptes {
   class LignePanier
   class Abonnement
   class BonAchat
+  enum EtatLivreur
+  enum OrigineBon
 }
 package catalogue {
   class Restaurant
@@ -56,14 +55,17 @@ package catalogue {
   class Option
   class Promotion
   class ZoneLivraison
+  enum JourSemaine
+  enum TypeOption
 }
 package commun {
   class Adresse
+  enum ModePaiement
+  enum TypeProbleme
 }
 hide members
 hide circle
 ihm ..> controle : <<import>>
-controle ..> services : <<import>>
 controle ..> apresVente : <<import>>
 controle ..> commandes : <<import>>
 controle ..> paiement : <<import>>
@@ -73,10 +75,15 @@ apresVente ..> commandes : <<import>>
 apresVente ..> comptes : <<import>>
 commandes ..> paiement : <<import>>
 commandes ..> comptes : <<import>>
-paiement ..> comptes : <<import>>
 finance ..> comptes : <<import>>
 finance ..> catalogue : <<import>>
 comptes ..> catalogue : <<import>>
 comptes ..> commun : <<import>>
 catalogue ..> commun : <<import>>
+ihm ..> commun : <<import>>
+controle ..> commun : <<import>>
+apresVente ..> commun : <<import>>
+commandes ..> catalogue : <<import>>
+commandes ..> commun : <<import>>
+paiement ..> commun : <<import>>
 @enduml

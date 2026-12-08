@@ -29,6 +29,8 @@ class "Minuterie" as MI <<boundary>> #FFE8A0 {
 }
 class "CtrlPlanification" as KP <<control>> #FFE8A0 {
   + transmettreCommandesProgrammees() : void
+  - signalerNouvelleCommande(c : Commande) : void
+  - notifier(u : Utilisateur, message : String) : void
 }
 class Restaurant {
   + <b>estOuvertA(dateHeure : Date) : boolean</b>
@@ -36,7 +38,6 @@ class Restaurant {
 EP --> K1
 MI --> KP
 KP ..> Commande : <<use>>
-KP ..> "ServiceNotification" : <<use>>
 K1 ..> Commande : <<use>>
 K1 ..> Restaurant : <<use>>
 @enduml

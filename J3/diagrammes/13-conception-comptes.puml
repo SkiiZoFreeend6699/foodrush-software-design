@@ -6,7 +6,6 @@ abstract class "Utilisateur {abstract}" as Utilisateur {
   # email : String
   # telephone : String
   # motDePasse : String
-  + seConnecter(email : String, motDePasse : String) : boolean
 }
 class Client {
   - estEtudiant : boolean
@@ -38,6 +37,19 @@ class Livreur {
 class Restaurateur {
   + getRestaurant() : Restaurant
 }
+enum EtatLivreur <<enumeration>> {
+  HORS_LIGNE
+  DISPONIBLE
+  COURSE_PROPOSEE
+  VERS_LE_RESTAURANT
+  VERS_LE_CLIENT
+  EN_PAUSE
+  SUSPENDU
+}
+enum OrigineBon <<enumeration>> {
+  RECLAMATION
+  FIDELITE
+}
 class AgentSupport
 class ResponsableOperations
 class Panier {
@@ -46,11 +58,14 @@ class Panier {
   + calculerTotal(distance : double, cl : Client) : double
   - calculerMontantPlats() : double
   - calculerFraisLivraison(distance : double, cl : Client) : double
+  + appliquerPromotion(pr : Promotion) : void
+  + getPromotion() : Promotion
   + getLignes() : LignePanier [*]
   + vider() : void
 }
 class LignePanier {
   - quantite : int
+  + estDisponible() : boolean
   + calculerSousTotal() : double
 }
 class Abonnement {
@@ -70,6 +85,7 @@ class Adresse
 class Restaurant
 class Plat
 class ZoneLivraison
+class Promotion
 
 Utilisateur <|-- Client
 Utilisateur <|-- Restaurateur
@@ -82,6 +98,7 @@ Client "1" --> "*" Abonnement : souscrit >
 Client "1" --> "*" BonAchat : possède >
 Panier "1" *--> "1..*" LignePanier : contient >
 Panier "*" --> "1" Restaurant : auprès de >
+Panier "*" --> "0..1" Promotion : bénéficie de >
 LignePanier "*" --> "1" Plat : concerne >
 Restaurateur "1..*" --> "1" Restaurant : gère >
 ResponsableOperations "1" --> "*" ZoneLivraison : définit >

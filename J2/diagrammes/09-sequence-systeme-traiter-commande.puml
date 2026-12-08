@@ -13,6 +13,7 @@ break aucune réponse en 5 min
     P --> S : remboursement confirmé
   end
   S ->> Restaurateur : notifierAnnulation(numéro)
+  S -> S : notifierClient(commandeAnnulée)
 end
 Restaurateur -> S : consulterCommande(numéro)
 break commande annulée par le client
@@ -33,6 +34,7 @@ else commande refusée
     S -> P : rembourser(montantTotal)
     P --> S : remboursement confirmé
   end
+  S -> S : notifierClient(commandeRefusée)
   S --> Restaurateur : commande annulée
 end
 @enduml

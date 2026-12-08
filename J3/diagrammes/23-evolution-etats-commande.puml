@@ -36,8 +36,8 @@ Payee --> Annulee : refuserCommande() ou after(5 min)\nou annulerCommande() / re
 APayer --> Annulee : refuserCommande() ou after(5 min)\nou annulerCommande()
 PEC --> Annulee : annulerCommande() [accord du support]\n/ rembourser()
 EnLiv --> Annulee : signalerRefusClient()
-EnLiv --> EnRecl : validerSignalement() [retard]
-Livree --> EnRecl : validerSignalement()
+EnLiv --> EnRecl : retenirRéclamation()
+Livree --> EnRecl : retenirRéclamation()
 EnRecl --> Remb : clôturerRéclamation(décision)\n[remboursement total ou partiel] / rembourser()
 EnRecl --> Livree : clôturerRéclamation(décision)\n[bon d'achat ou rejet]
 Livree --> [*]

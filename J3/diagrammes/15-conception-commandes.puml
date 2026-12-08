@@ -7,16 +7,19 @@ class Commande {
   - statut : StatutCommande
   - montantPlats : double
   - reduction : double
+  - distanceKm : double
   - fraisLivraison : double
   - tempsPreparation : int
   - codeConfirmation : String {readOnly}
-  + «create» Commande(p : Panier, a : Adresse, m : MoyenDePaiement)
+  + «create» Commande(p : Panier, a : Adresse, pa : Paiement)
   + {static} trouver(numero : String) : Commande
   + enregistrerPaiement() : void
   - genererCode() : String
   - changerStatut(s : StatutCommande) : void
   + getDetail() : String
   + accepter(tempsPreparation : int) : void
+  + refuser() : void
+  + annuler() : void
   + marquerPrete() : void
   + affecterLivreur(l : Livreur) : void
   + marquerEnLivraison() : void
@@ -28,7 +31,7 @@ class Commande {
   + getClient() : Client
   + getRestaurant() : Restaurant
   + getLivreur() : Livreur
-  + getMoyenPaiement() : MoyenDePaiement
+  + getPaiement() : Paiement
   + getLigne(article : String) : LigneCommande
   + getHistorique() : String
 }
@@ -46,23 +49,37 @@ class PropositionCourse {
   + refuser() : void
   + expirer() : void
 }
-interface "«interface»\nMoyenDePaiement" as MoyenDePaiement {
-  + payer(montant : double) : boolean
+class Paiement {
+  - mode : ModePaiement
+  - montant : double
+  - dateHeure : Date
+  - montantRembourse : double
+  + «create» Paiement(mode : ModePaiement, montant : double)
+  + payer() : boolean
   + rembourser(montant : double) : boolean
 }
-class PaiementCarte {
-  - jetonCarte : String
-  + payer(montant : double) : boolean
-  + rembourser(montant : double) : boolean
+enum StatutCommande <<enumeration>> {
+  A_PAYER_A_LA_LIVRAISON
+  PAYEE
+  ACCEPTEE
+  EN_PREPARATION
+  PRETE
+  EN_LIVRAISON
+  LIVREE
+  ANNULEE
+  EN_RECLAMATION
+  REMBOURSEE
 }
-class PaiementPortefeuille {
-  - idPortefeuille : String
-  + payer(montant : double) : boolean
-  + rembourser(montant : double) : boolean
+enum ReponseProposition <<enumeration>> {
+  EN_ATTENTE
+  ACCEPTEE
+  REFUSEE
+  EXPIREE
 }
-class PaiementEspeces {
-  + payer(montant : double) : boolean
-  + rembourser(montant : double) : boolean
+enum ModePaiement <<enumeration>> {
+  CARTE
+  PORTEFEUILLE
+  ESPECES
 }
 class Client
 class Restaurant
@@ -78,13 +95,9 @@ Commande "*" --> "1" Adresse : est livrée à >
 Commande "*" --> "0..1" Promotion : bénéficie de >
 Commande "1" *--> "1..*" LigneCommande : contient >
 Commande "*" --> "0..1" Livreur : est livrée par >
-Commande "*" --> "1" MoyenDePaiement : est réglée par >
+Commande "1" --> "1" Paiement : est réglée par >
 LigneCommande "*" --> "1" Plat : concerne >
 LigneCommande "*" --> "*" Option : retient >
 PropositionCourse "*" --> "1" Livreur : est faite à >
 PropositionCourse "*" --> "1" Commande : porte sur >
-MoyenDePaiement <|.. PaiementCarte
-MoyenDePaiement <|.. PaiementPortefeuille
-MoyenDePaiement <|.. PaiementEspeces
-PaiementEspeces "*" --> "1" Client : vérifie >
 @enduml

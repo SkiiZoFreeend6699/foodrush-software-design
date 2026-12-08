@@ -11,7 +11,6 @@ class Commande {
   numero {readOnly}
   dateHeure
   statut
-  modePaiement
   montantPlats
   reduction
   distanceKm
@@ -24,6 +23,12 @@ class LigneCommande {
   quantite
   prixUnitaire
   /sousTotal
+}
+class Paiement {
+  mode
+  montant
+  dateHeure
+  montantRembourse
 }
 class Plat
 class Option
@@ -45,6 +50,7 @@ Commande "*" -- "1" Restaurant : auprès de >
 Commande "*" -- "1" Adresse : est livrée à >
 Commande "*" -- "0..1" Promotion : bénéficie de >
 Commande "1" *-- "1..*" LigneCommande : contient >
+Commande "1" -- "1" Paiement : est réglée par >
 LigneCommande "*" -- "1" Plat : concerne >
 LigneCommande "*" -- "*" Option : retient >
 Livreur "*" -- "*" Commande : est sollicité pour >

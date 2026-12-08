@@ -5,13 +5,13 @@ actor Restaurateur
 boundary ":EcranCommandesRestaurant" as E
 control ":CtrlTraitementCommande" as K
 entity "c:Commande" as C
-control ":CtrlLivraison" as KL
-boundary ":ServiceNotification" as N
 
-Restaurateur -> E : ouvrirCommande(numero)
+Restaurateur -> E : consulterCommande(numero)
 E -> K : consulterCommande(numero)
 K -> C : c := trouver(numero)
+C --> K : c
 K -> C : detail := getDetail()
+C --> K : detail
 K --> E : plats, options, suppléments
 E --> Restaurateur : afficherDetail()
 Restaurateur -> E : accepterCommande(tempsPreparation)
@@ -20,16 +20,18 @@ K -> C : accepter(tempsPreparation)
 C -> C : changerStatut(ACCEPTEE)
 C -> C : changerStatut(EN_PREPARATION)
 K -> C : cl := getClient()
-K ->> N : notifier(cl, heure estimée)
-K ->> KL : chercherLivreur(c)
+C --> K : cl
+K -> K : notifier(cl, heure estimée)
+K -> K : lancerRechercheLivreur(c)
 K --> E : heure estimée de retrait
 E --> Restaurateur : afficherHeureRetrait()
 Restaurateur -> E : signalerCommandePrete()
 E -> K : signalerCommandePrete(c)
 K -> C : marquerPrete()
 K -> C : l := getLivreur()
-K ->> N : notifier(cl, commande prête)
-K ->> N : notifier(l, commande prête)
+C --> K : l
+K -> K : notifier(cl, commande prête)
+K -> K : notifier(l, commande prête)
 K --> E : livreur attendu
 E --> Restaurateur : afficherLivreurAttendu()
 @enduml

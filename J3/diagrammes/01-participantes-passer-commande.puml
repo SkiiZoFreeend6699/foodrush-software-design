@@ -3,7 +3,7 @@
 left to right direction
 skinparam nodesep 25
 actor "Client" as A
-boundary "EcranPanier\n<size:10>validerPanier(), confirmerCommande()</size>" as B
+boundary "EcranPanier\n<size:10>validerPanier(), appliquerCodePromo(),</size>\n<size:10>confirmerCommande()</size>" as B
 control "CtrlCommande" as K
 entity "Client" as E0
 entity "Panier" as E1
@@ -12,6 +12,8 @@ entity "Plat" as E3
 entity "Restaurant" as E4
 entity "Commande" as E5
 entity "LigneCommande" as E6
+entity "Promotion" as E7
+entity "Paiement" as E8
 A -- B
 B -- K
 K -- E0
@@ -21,4 +23,6 @@ K -- E3
 K -- E4
 K -- E5
 K -- E6
+K -- E7
+K -- E8
 @enduml

@@ -5,16 +5,17 @@ participant "«acteur»\nHorloge" as H
 boundary ":Minuterie" as M
 control ":CtrlPlanification" as K
 entity "c:Commande" as C
-boundary ":ServiceNotification" as N
 
 H ->> M : declencher()
 M -> K : transmettreCommandesProgrammees()
 K -> C : liste := listerATransmettre(maintenant)
+C --> K : liste
 loop pour chaque commande de la liste
   K -> C : transmettre()
   C -> C : changerStatut(PAYEE ou A_PAYER_A_LA_LIVRAISON)
-  K ->> N : signalerNouvelleCommande(c)
+  K -> K : signalerNouvelleCommande(c)
   K -> C : cl := getClient()
-  K ->> N : notifier(cl, commande transmise au restaurant)
+  C --> K : cl
+  K -> K : notifier(cl, commande transmise au restaurant)
 end
 @enduml

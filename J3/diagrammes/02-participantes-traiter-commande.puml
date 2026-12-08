@@ -3,10 +3,12 @@
 left to right direction
 skinparam nodesep 25
 actor "Restaurateur" as A
-boundary "EcranCommandesRestaurant\n<size:10>ouvrirCommande(), accepterCommande(), signalerCommandePrete()</size>" as B
+boundary "EcranCommandesRestaurant\n<size:10>consulterCommande(), accepterCommande(),</size>\n<size:10>refuserCommande(), signalerCommandePrete()</size>" as B
 control "CtrlTraitementCommande" as K
 entity "Commande" as E0
+entity "Paiement" as E1
 A -- B
 B -- K
 K -- E0
+K -- E1
 @enduml

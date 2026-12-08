@@ -22,6 +22,7 @@ class Panier
 class LignePanier
 class Commande
 class LigneCommande
+class Paiement
 class PropositionCourse
 class Evaluation
 class Reclamation
@@ -55,6 +56,7 @@ Commande "*" -- "1" Restaurant : auprès de >
 Commande "*" -- "1" Adresse : est livrée à >
 Commande "*" -- "0..1" Promotion : bénéficie de >
 Commande "1" *-- "1..*" LigneCommande : contient >
+Commande "1" -- "1" Paiement : est réglée par >
 LigneCommande "*" -- "1" Plat : concerne >
 LigneCommande "*" -- "*" Option : retient >
 Livreur "*" -- "*" Commande : est sollicité pour >

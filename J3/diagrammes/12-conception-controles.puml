@@ -1,0 +1,94 @@
+@startuml
+!include style.iuml
+hide empty members
+skinparam linetype ortho
+class "EcranPanier" as EP <<boundary>> {
+  + validerPanier() : void
+  + appliquerCodePromo(code : String) : void
+  + confirmerCommande(mode : ModePaiement) : void
+}
+class "EcranCommandesRestaurant" as ER <<boundary>> {
+  + consulterCommande(numero : String) : void
+  + accepterCommande(temps : int) : void
+  + refuserCommande() : void
+  + signalerCommandePrete() : void
+}
+class "EcranCourse" as EC <<boundary>> {
+  + accepterCourse() : void
+  + refuserCourse() : void
+  + envoyerPosition(lat : double, lon : double) : void
+  + confirmerRecuperation() : void
+  + signalerRefusClient() : void
+  + confirmerEncaissement(montant : double) : void
+  + saisirCode(code : String) : void
+}
+class "EcranReclamation" as ERe <<boundary>> {
+  + selectionnerCommande(numero : String) : void
+  + choisirTypeProbleme(t : TypeProbleme) : void
+  + indiquerArticles(articles : String [*]) : void
+  + decrireProbleme(description : String) : void
+  + validerSignalement() : void
+}
+class "EcranSupport" as ES <<boundary>> {
+  + consulterReclamations() : void
+  + ouvrirReclamation(r : Reclamation) : void
+  + refuserReclamation(motif : String) : void
+  + retenirReclamation() : void
+  + rembourserTotalement() : void
+  + rembourserPartiellement(montant : double) : void
+  + offrirBonAchat(valeur : double) : void
+  + rejeterReclamation(motif : String) : void
+}
+class "CtrlCommande" as K1 <<control>> {
+  + validerPanier(cl : Client, a : Adresse) : double
+  + appliquerCodePromo(code : String) : double
+  + confirmerCommande(mode : ModePaiement) : String
+  - calculerDistance(a : Adresse, b : Adresse) : double
+  - especesAutorisees(cl : Client, total : double) : boolean
+  - signalerNouvelleCommande(c : Commande) : void
+}
+class "CtrlTraitementCommande" as K2 <<control>> {
+  + consulterCommande(numero : String) : String
+  + accepterCommande(c : Commande, temps : int) : Date
+  + refuserCommande(c : Commande) : void
+  + signalerCommandePrete(c : Commande) : void
+  + annulerSansReponse(c : Commande) : void
+  - lancerRechercheLivreur(c : Commande) : void
+  - notifier(u : Utilisateur, message : String) : void
+}
+class "CtrlLivraison" as K3 <<control>> {
+  + chercherLivreur(c : Commande) : void
+  + accepterCourse(pc : PropositionCourse) : String
+  + refuserCourse(pc : PropositionCourse) : void
+  + envoyerPosition(lat : double, lon : double) : void
+  + confirmerRecuperation(c : Commande) : Adresse
+  + signalerRefusClient(c : Commande) : void
+  + confirmerEncaissement(c : Commande, montant : double) : void
+  + validerLivraison(c : Commande, code : String) : double
+  - calculerDistance(a : Adresse, b : Adresse) : double
+  - calculerItineraire(a : Adresse, b : Adresse) : String
+  - proposerCourse(l : Livreur, pc : PropositionCourse) : void
+  - diffuserPosition(c : Commande, lat : double, lon : double) : void
+  - notifier(u : Utilisateur, message : String) : void
+  - alerterSupport(c : Commande) : void
+}
+class "CtrlReclamation" as K4 <<control>> {
+  + ouvrirSignalement(numero : String) : TypeProbleme [*]
+  + enregistrerReclamation(c : Commande, t : TypeProbleme, articles : String [*], d : String) : void
+  - notifierSupport(r : Reclamation) : void
+}
+class "CtrlSupport" as K5 <<control>> {
+  + listerReclamations() : Reclamation [*]
+  + ouvrirReclamation(r : Reclamation, a : AgentSupport) : String
+  + refuserReclamation(r : Reclamation, motif : String) : void
+  + retenirReclamation(r : Reclamation) : void
+  + decider(r : Reclamation, d : Decision, montant : double) : void
+  + rejeterReclamation(r : Reclamation, motif : String) : void
+  - notifier(u : Utilisateur, message : String) : void
+}
+EP --> K1
+ER --> K2
+EC --> K3
+ERe --> K4
+ES --> K5
+@enduml
