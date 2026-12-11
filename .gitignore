@@ -1,0 +1,14 @@
+# Prototype Java : fichiers compilés, recréés à chaque lancement de lancer.bat
+prototype/out/
+prototype/sources.txt
+*.class
+
+# Éditeurs
+.vscode/
+.idea/
+*.iml
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store

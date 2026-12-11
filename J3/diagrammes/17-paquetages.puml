@@ -81,6 +81,9 @@ comptes ..> catalogue : <<import>>
 comptes ..> commun : <<import>>
 catalogue ..> commun : <<import>>
 ihm ..> commun : <<import>>
+ihm ..> comptes : <<import>>
+ihm ..> commandes : <<import>>
+ihm ..> apresVente : <<import>>
 controle ..> commun : <<import>>
 apresVente ..> commun : <<import>>
 commandes ..> catalogue : <<import>>
