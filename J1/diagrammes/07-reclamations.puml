@@ -7,7 +7,10 @@ actor Client
 actor AgentSupport
 
 rectangle "FoodRush - Réclamations et évaluation" {
-  usecase "Évaluer une commande" as Evaluer
+  usecase Evaluer as "Évaluer une commande
+--
+points d'extension :
+pourboire (après la note du livreur)"
   usecase "Signaler un problème" as Signaler
   usecase "Traiter une réclamation" as Traiter
   usecase "Laisser un pourboire" as Pourboire
@@ -19,6 +22,10 @@ Client -- Evaluer
 Client -- Signaler
 AgentSupport -- Traiter
 Evaluer <.. Pourboire : <<extend>>
+note on link
+Condition : le client choisit de donner un pourboire
+point d'extension : pourboire
+end note
 Evaluer ..> Auth : <<include>>
 Signaler ..> Auth : <<include>>
 Traiter ..> Auth : <<include>>

@@ -7,15 +7,24 @@ actor Client
 rectangle "ServiceCartographie" <<acteur>> as SC
 
 rectangle "FoodRush - Recherche et panier" {
-  usecase "Rechercher un restaurant" as Rechercher
-  usecase "Filtrer les restaurants" as Filtrer
+  usecase Rechercher as "Rechercher un restaurant
+--
+points d'extension :
+filtres (avant l'affichage)"
   usecase "Composer son panier" as Panier
+  usecase "Filtrer les restaurants" as Filtrer
 }
 
-Client -- Rechercher
 Client -- Panier
+Client -- Rechercher
+Panier -[hidden]- Filtrer
 
-Filtrer ..> Rechercher : <<extend>>
+Filtrer .> Rechercher : <<extend>>
+note on link
+Condition : le client choisit des critères
+(cuisine, prix, note, temps de livraison)
+point d'extension : filtres
+end note
 
 Rechercher -- SC : <<secondary>>
 @enduml

@@ -7,9 +7,15 @@ actor Client
 
 rectangle "FoodRush - Commande et paiement" {
   usecase "Appliquer un code promo" as Promo
-  usecase "Passer une commande" as Commander
+  usecase Commander as "Passer une commande
+--
+points d'extension :
+code promo (au calcul du total)"
   usecase "S'authentifier" as Auth
-  usecase "Annuler une commande" as Annuler
+  usecase Annuler as "Annuler une commande
+--
+points d'extension :
+accord support (après acceptation)"
   usecase "Demander l'accord\ndu support" as Accord
   usecase "Payer" as Payer
   usecase "Payer en espèces\nà la livraison" as Especes
@@ -23,10 +29,19 @@ actor AgentSupport
 Client -- Commander
 Client -- Annuler
 Promo .> Commander : <<extend>>
+note on link
+Condition : le client saisit un code promo
+point d'extension : code promo
+end note
 Commander ..> Payer : <<include>>
 Commander ..> Auth : <<include>>
 Annuler ..> Auth : <<include>>
 Accord .> Annuler : <<extend>>
+note on link
+Condition : le restaurant a déjà accepté
+la commande (RM-09)
+point d'extension : accord support
+end note
 Payer <|-- Especes
 Payer <|-- Carte
 Payer <|-- Portefeuille
