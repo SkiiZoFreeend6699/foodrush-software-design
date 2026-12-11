@@ -1,9 +1,11 @@
 # FoodRush — projet de conception UML
 
+- **Établissement :** INSAT, Institut National des Sciences Appliquées et de Technologie (Université de Carthage, Tunis)
+- **Groupe :** Yassine Ben Ameur, Ayette Batbout, Elyes Nouira, Mohamed Omar El Ghazi, étudiants en cycle ingénieur, filière Réseaux Informatiques et Télécommunications (RT)
+- **Enseignante :** Madame Sonia BOUZIDI, maître de conférences en informatique
+
 **FoodRush : livraison de repas par application.**
 Une start-up met en relation des clients, des restaurants et des livreurs indépendants dans les villes universitaires, avec des frais réduits pour les étudiants et un programme de fidélité.
-
-Groupe : Yassine Ben Ameur, Ayette Batbout, Elyes Nouira, Mohamed Omar El Ghazi. Enseignante : Sonia Bouzidi.
 
 Le repo contient la conception complète, rendue en trois jalons, et un prototype Java qui en implémente une partie.
 
